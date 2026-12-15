@@ -1,4 +1,4 @@
-# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup","dc-compose","bwu","mkcd","bak","gsync","zshcheck","zshup"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-sudo","omz-systemd","omz-ubuntu","you-should-use","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
+# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup","dc-compose","bwu","mkcd","bak","gsync","zshcheck","zshup"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-pip","omz-safe-paste","omz-ssh","omz-sudo","omz-systemd","omz-tmux","omz-ubuntu","omz-vscode","you-should-use","zsh-insulter","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
 getantidote/use-omz
 ohmyzsh/ohmyzsh path:lib
 romkatv/powerlevel10k
@@ -12,7 +12,13 @@ ohmyzsh/ohmyzsh path:plugins/history
 ohmyzsh/ohmyzsh path:plugins/sudo
 ohmyzsh/ohmyzsh path:plugins/systemd
 ohmyzsh/ohmyzsh path:plugins/ubuntu
+ohmyzsh/ohmyzsh path:plugins/pip
+ohmyzsh/ohmyzsh path:plugins/safe-paste
+ohmyzsh/ohmyzsh path:plugins/ssh
+ohmyzsh/ohmyzsh path:plugins/tmux
+ohmyzsh/ohmyzsh path:plugins/vscode
 MichaelAquilina/zsh-you-should-use
+modem7/zsh-insulter
 belak/zsh-utils path:completion
 belak/zsh-utils path:prompt
 belak/zsh-utils path:utility
