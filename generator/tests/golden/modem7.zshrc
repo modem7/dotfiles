@@ -1,4 +1,4 @@
-# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup","dc-compose","bwu","mkcd","bak","gsync","zshcheck","zshup"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-pip","omz-safe-paste","omz-ssh","omz-sudo","omz-systemd","omz-tmux","omz-ubuntu","omz-vscode","you-should-use","zsh-insulter","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
+# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup","dc-compose","bwu","mkcd","bak","gsync","zshcheck","zshup"],"highlight":"dim","history":"multi-session","keys":"arrows-history","shell":["autocd","correct"]},"plugins":["zsh-defer","docker-completion","omz-ansible","omz-extract","omz-git","omz-gitfast","omz-ssh","omz-sudo","omz-systemd","omz-tmux","omz-colored-man-pages","you-should-use","zsh-insulter","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -68,12 +68,14 @@ else
   compinit -C
 fi
 
-# pipx completions
-if command -v pipx &>/dev/null; then
+# pipx completions (deferred until after the first prompt when zsh-defer is loaded)
+_pipx_completions() {
+  command -v pipx &>/dev/null || return 0
   autoload -U bashcompinit
   bashcompinit
   eval "$(register-python-argcomplete pipx)"
-fi
+}
+if (( $+functions[zsh-defer] )); then zsh-defer _pipx_completions; else _pipx_completions; fi
 
 # Print CLI output straight to the terminal instead of a pager
 export GLAB_PAGER=cat
@@ -256,46 +258,11 @@ ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets cursor root line)
 ZSH_HIGHLIGHT_STYLES[cursor]='bg=#4e4e4e'
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#4e4e4e"
 
-# create a zkbd compatible hash;
-# to add other keys to this hash, see: man 5 terminfo
-typeset -g -A key
-
-key[Home]="${terminfo[khome]}"
-key[End]="${terminfo[kend]}"
-key[Insert]="${terminfo[kich1]}"
-key[Backspace]="${terminfo[kbs]}"
-key[Delete]="${terminfo[kdch1]}"
-key[Up]="${terminfo[kcuu1]}"
-key[Down]="${terminfo[kcud1]}"
-key[Left]="${terminfo[kcub1]}"
-key[Right]="${terminfo[kcuf1]}"
-key[PageUp]="${terminfo[kpp]}"
-key[PageDown]="${terminfo[knp]}"
-key[Shift-Tab]="${terminfo[kcbt]}"
-
-# Setup key bindings accordingly
-[[ -n "${key[Home]}"      ]] && bindkey -- "${key[Home]}"       beginning-of-line
-[[ -n "${key[End]}"       ]] && bindkey -- "${key[End]}"        end-of-line
-[[ -n "${key[Insert]}"    ]] && bindkey -- "${key[Insert]}"     overwrite-mode
-[[ -n "${key[Backspace]}" ]] && bindkey -- "${key[Backspace]}"  backward-delete-char
-[[ -n "${key[Delete]}"    ]] && bindkey -- "${key[Delete]}"     delete-char
-[[ -n "${key[Up]}"        ]] && bindkey -- "${key[Up]}"         up-line-or-history
-[[ -n "${key[Down]}"      ]] && bindkey -- "${key[Down]}"       down-line-or-history
-[[ -n "${key[Left]}"      ]] && bindkey -- "${key[Left]}"       backward-char
-[[ -n "${key[Right]}"     ]] && bindkey -- "${key[Right]}"      forward-char
-[[ -n "${key[PageUp]}"    ]] && bindkey -- "${key[PageUp]}"     beginning-of-buffer-or-history
-[[ -n "${key[PageDown]}"  ]] && bindkey -- "${key[PageDown]}"   end-of-buffer-or-history
-[[ -n "${key[Shift-Tab]}" ]] && bindkey -- "${key[Shift-Tab]}"  reverse-menu-complete
-
-# Finally, make sure the terminal is in application mode, when zle is
-# active. Only then are the values from $terminfo valid.
-if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
-  autoload -Uz add-zle-hook-widget
-  zle_application_mode_start() { echoti smkx }
-  zle_application_mode_stop() { echoti rmkx }
-  add-zle-hook-widget -Uz zle-line-init zle_application_mode_start
-  add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
-fi
+# Plain Up/Down history cycling (overrides OMZ's prefix-search bindings)
+bindkey -- "${terminfo[kcuu1]}" up-line-or-history
+bindkey -- "${terminfo[kcud1]}" down-line-or-history
+bindkey -- '^[[A' up-line-or-history
+bindkey -- '^[[B' down-line-or-history
 
 # Aliases
 alias zshconfig='${EDITOR:-nano} ~/.zshrc'

@@ -6,21 +6,17 @@ ohmyzsh/ohmyzsh path:lib
 romkatv/powerlevel10k
 
 # Plugins
+romkatv/zsh-defer
 greymd/docker-zsh-completion
 ohmyzsh/ohmyzsh path:plugins/ansible
-ohmyzsh/ohmyzsh path:plugins/command-not-found
 ohmyzsh/ohmyzsh path:plugins/extract
 ohmyzsh/ohmyzsh path:plugins/git
 ohmyzsh/ohmyzsh path:plugins/gitfast
-ohmyzsh/ohmyzsh path:plugins/history
-ohmyzsh/ohmyzsh path:plugins/pip
-ohmyzsh/ohmyzsh path:plugins/safe-paste
 ohmyzsh/ohmyzsh path:plugins/ssh
 ohmyzsh/ohmyzsh path:plugins/sudo
 ohmyzsh/ohmyzsh path:plugins/systemd
 ohmyzsh/ohmyzsh path:plugins/tmux
-ohmyzsh/ohmyzsh path:plugins/ubuntu
-ohmyzsh/ohmyzsh path:plugins/vscode
+ohmyzsh/ohmyzsh path:plugins/colored-man-pages
 # sobolevn/wakatime-zsh-plugin
 MichaelAquilina/zsh-you-should-use
 modem7/zsh-insulter

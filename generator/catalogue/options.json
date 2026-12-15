@@ -28,6 +28,7 @@
     {"id": "dim", "desc": "Dim grey autosuggestions and cursor highlight"}
   ]},
   "keys": {"title": "Key bindings", "order": 50, "multi": false, "bundles": [
-    {"id": "terminfo", "desc": "Home/End/Delete/arrows/PageUp/PageDown via terminfo"}
+    {"id": "terminfo", "desc": "Home/End/Delete/arrows/PageUp/PageDown via terminfo"},
+    {"id": "arrows-history", "desc": "Plain Up/Down history cycling; Home/End/Delete come from the Oh My Zsh lib"}
   ]}
 }
