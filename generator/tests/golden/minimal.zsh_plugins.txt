@@ -1,0 +1,7 @@
+# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh"]},"desc":"Small and fast: Oh My Zsh default theme plus autosuggestions, completions, highlighting","env":{},"name":"minimal","options":{"completion":"basic","extras":[],"highlight":"dim","history":"basic","keys":"terminfo","shell":[]},"plugins":["zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"robbyrussell"}}
+getantidote/use-omz
+ohmyzsh/ohmyzsh path:lib
+ohmyzsh/ohmyzsh path:themes/robbyrussell.zsh-theme
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-completions
+zsh-users/zsh-syntax-highlighting
