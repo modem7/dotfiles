@@ -225,7 +225,7 @@ zshcheck() {
     (( refresh )) && sudo apt update -qq # noka: ZC1047
     items=( ${(f)"$(apt list --upgradable 2>/dev/null | tail -n +2)"} )
     if (( ${#items} )); then
-      needs+=("Apt")
+      needs+=("Apt (${#items})")
       details+=("Apt: ${#items} upgradable (${(j: :)${(@)items%%/*}})")
     fi
   fi
@@ -244,7 +244,7 @@ zshcheck() {
         stale+=("${dir:h:t}/${dir:t}")
     done
     if (( ${#stale} )); then
-      needs+=("Antidote")
+      needs+=("Antidote (${#stale})")
       details+=("Antidote: ${#stale} plugin(s) behind (${stale[*]})")
     fi
   fi
@@ -253,7 +253,7 @@ zshcheck() {
   if (( $+commands[uv] )); then
     items=( ${(f)"$(uv tool list --outdated 2>/dev/null | grep -v '^-')"} )
     if (( ${#items} )); then
-      needs+=("uv")
+      needs+=("uv (${#items})")
       details+=("uv: ${#items} tool(s) outdated (${(j: :)${(@)items%% *}})")
     fi
   fi
@@ -268,7 +268,7 @@ zshcheck() {
         stale_pipx+=("$name")
     done
     if (( ${#stale_pipx} )); then
-      needs+=("pipx")
+      needs+=("pipx (${#stale_pipx})")
       details+=("pipx: ${#stale_pipx} tool(s) outdated (${stale_pipx[*]})")
     fi
   fi
