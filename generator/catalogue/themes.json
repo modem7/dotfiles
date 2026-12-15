@@ -1,0 +1,6 @@
+[
+  {"id": "p10k", "desc": "Powerlevel10k: fast, configurable prompt with instant prompt", "line": "romkatv/powerlevel10k", "order": 20, "requires": [], "instant_prompt": true, "p10k": true, "post": ["[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh"]},
+  {"id": "robbyrussell", "desc": "Oh My Zsh default: simple arrow prompt with git branch", "line": "ohmyzsh/ohmyzsh path:themes/robbyrussell.zsh-theme", "order": 20, "requires": ["omz-lib"]},
+  {"id": "agnoster", "desc": "Powerline-style prompt (needs a powerline font)", "line": "ohmyzsh/ohmyzsh path:themes/agnoster.zsh-theme", "order": 20, "requires": ["omz-lib"]},
+  {"id": "none", "desc": "Plain zsh prompt", "line": null}
+]

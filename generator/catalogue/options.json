@@ -1,0 +1,23 @@
+{
+  "history": {"title": "History", "order": 30, "multi": false, "bundles": [
+    {"id": "basic", "desc": "10k lines, shared between sessions, ignores duplicates"},
+    {"id": "multi-session", "desc": "100k lines, extended format, file locking, no duplicates, shared across sessions"}
+  ]},
+  "shell": {"title": "Shell behaviour", "order": 32, "multi": true, "bundles": [
+    {"id": "autocd", "desc": "Type a directory name to cd into it"},
+    {"id": "correct", "desc": "Suggest corrections for mistyped commands"}
+  ]},
+  "completion": {"title": "Completion", "order": 40, "multi": false, "bundles": [
+    {"id": "basic", "desc": "Menu selection and a plain compinit"},
+    {"id": "styled", "desc": "Coloured menu, hidden dot-dirs, compinit cache refreshed daily"}
+  ]},
+  "extras": {"title": "Extra completions", "order": 42, "multi": true, "bundles": [
+    {"id": "pipx", "desc": "pipx tab completion (only if pipx is installed)"}
+  ]},
+  "highlight": {"title": "Highlight colours", "order": 45, "multi": false, "bundles": [
+    {"id": "dim", "desc": "Dim grey autosuggestions and cursor highlight"}
+  ]},
+  "keys": {"title": "Key bindings", "order": 50, "multi": false, "bundles": [
+    {"id": "terminfo", "desc": "Home/End/Delete/arrows/PageUp/PageDown via terminfo"}
+  ]}
+}
