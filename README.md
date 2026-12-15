@@ -27,10 +27,14 @@ How they fit: zsh starts and reads `.zshrc`. `.zshrc` asks antidote to load the 
 
 ### How it loads
 
+<a href="docs/zsh-startup-load-order-light.svg">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/zsh-startup-load-order-dark.svg">
   <img alt="Zsh startup load order: .zshenv, p10k instant prompt, environment, antidote, plugins and Oh My Zsh, shell options, then ~/.p10k.zsh sourced last" src="docs/zsh-startup-load-order-light.svg">
 </picture>
+</a>
+
+*Click the diagram to open it full size.*
 
 `.zshrc` shows the cached p10k prompt first, then sets the environment and hands plugin loading to antidote. antidote bundles `.zsh_plugins.txt` into `.zsh_plugins.zsh` (only when the list changes) and sources it, which pulls in Oh My Zsh and the plugins. The p10k config is sourced last.
 
