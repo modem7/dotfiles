@@ -9,14 +9,13 @@ on:
 
 jobs:
   test:
-    # ubuntu-24.04, not -latest: setup-python has no 3.9 build for newer images.
     runs-on: ubuntu-26.04
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.14"]
+        python-version: ["3.14"]
     steps:
       - uses: actions/checkout@v7.0.1
 
