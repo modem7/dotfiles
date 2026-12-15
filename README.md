@@ -6,45 +6,130 @@
 [![antidote](https://img.shields.io/badge/plugins-antidote-blue.svg)](https://github.com/mattmc3/antidote)
 [![Powerlevel10k](https://img.shields.io/badge/prompt-powerlevel10k-blueviolet.svg)](https://github.com/romkatv/powerlevel10k)
 
-Personal zsh configuration for Debian/Ubuntu-based machines. Designed for platform engineering workflows — Docker, systemd, git, and SSH-heavy environments.
+A zsh setup for Debian/Ubuntu-based machines, plus `zshgen`, a generator that builds the same kind of setup for you. Linux only.
 
-> **Want your own?** The repo includes `zshgen`, an interactive generator that builds a zsh + Oh My Zsh config from presets and options. See [Generate your own](#generate-your-own).
+If you have never used zsh, Oh My Zsh, Powerlevel10k or antidote, start with [What is all this?](#what-is-all-this) and [Quick start](#quick-start).
 
-## Features
+## What is all this?
 
-- **[Powerlevel10k](https://github.com/romkatv/powerlevel10k)** prompt with instant prompt enabled
-- **[antidote](https://github.com/mattmc3/antidote)** plugin manager in static mode — fast startup, no deprecation warnings
-- **One-shot bootstrap** via `.zshenv` — drop it in `~`, run `zsh`, and everything is configured automatically
-- **Per-machine overrides** via `~/.zshenv.local` — keeps machine-specific config out of the repo
-- History tuned for multi-session use: 100k entries, file locking, cross-session sharing
-- Sensible completion, syntax highlighting, and autosuggestions out of the box
+Four pieces work together:
 
-## Files
+| Piece | What it is | Why you would want it |
+|---|---|---|
+| [zsh](https://www.zsh.org/) | A shell: the program that reads the commands you type in a terminal. Bash is another one. | Better tab completion, history and customisation than bash out of the box. |
+| [Oh My Zsh](https://ohmyz.sh/) (omz) | A collection of plugins and themes for zsh. | Ready-made shortcuts and completion for tools such as git, docker and systemd. |
+| [antidote](https://github.com/mattmc3/antidote) | A plugin manager: it downloads the plugins you list and loads them when zsh starts. | One short text file (`.zsh_plugins.txt`) decides what is loaded. |
+| [Powerlevel10k](https://github.com/romkatv/powerlevel10k) (p10k) | A prompt theme: the text shown before each command (directory, git branch and so on). | It is fast and shows useful context at a glance. |
 
-| File | Purpose |
-|---|---|
-| `.zshenv` | One-shot bootstrap — checks prerequisites, runs zshgen with the `modem7` preset, installs WakaTime, merges bash history, sets zsh as default shell |
-| `.zshrc` | Main shell config — plugins, history, keybindings, aliases |
-| `.zsh_plugins.txt` | antidote static plugin list |
-| `.p10k.zsh` | Powerlevel10k prompt configuration |
-| `install.sh` | curl-able zshgen stub (downloads a pinned release and runs it) |
-| `generator/` | The zshgen generator, catalogue, presets and tests |
+How they fit: zsh starts and reads `.zshrc`. `.zshrc` asks antidote to load the plugins in `.zsh_plugins.txt`. That list includes Oh My Zsh plugins and the Powerlevel10k theme. Finally the p10k settings in `.p10k.zsh` are applied.
 
-## How it loads
+`zshgen` writes those files for you, so you do not have to learn each tool first.
+
+### How it loads
 
 ![Zsh startup load order: .zshenv, p10k instant prompt, environment, antidote, plugins and Oh My Zsh, shell options, then the p10k theme config](docs/zsh-startup-load-order.svg)
 
 `.zshrc` shows the cached p10k prompt first, then sets the environment and hands plugin loading to antidote. antidote bundles `.zsh_plugins.txt` into `.zsh_plugins.zsh` (only when the list changes) and sources it, which pulls in Oh My Zsh and the plugins. The p10k config is sourced last.
 
-## Generate your own
+## Quick start
 
-`zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3` (3.9+), `zsh` and `git`.
+You need Linux, `python3` 3.9 or newer, `git` and `zsh`. If `zsh` or `git` is missing, `zshgen` offers to install it with `sudo` (it asks first). Either path below needs `wget` or `curl`.
+
+### Path 1: generate your own config (recommended)
+
+Run the installer. It downloads the pinned `v1.0.0` release of zshgen and starts it:
 
 ```bash
 sh -c "$(wget -qO- https://raw.githubusercontent.com/modem7/dotfiles/v1.0.0/install.sh)"
 ```
 
-Or from a clone: `python3 generator/zshgen.py`.
+What to expect:
+
+1. A short wizard asks you to pick a starting preset, a theme, plugins, alias groups and shell options. Press Enter to keep the marked default.
+2. zshgen prints a summary and a diff of what it would write. Nothing has been changed yet.
+3. It asks `Install these files?`. Answer `y` to continue.
+4. It saves any file it is about to change to `~/.zshgen-backup/<timestamp>/` and then writes the new files.
+5. It offers to make zsh your default shell with `chsh`. The default answer is no.
+6. Open a new terminal, or run `exec zsh`. The first start downloads antidote and the plugins, so it takes a little longer. If you picked a preset that says "configured on first run", the Powerlevel10k setup questions appear then.
+
+To preview without changing anything, add `--dry-run`. To skip the wizard, use a preset:
+
+```bash
+sh -c "$(wget -qO- https://raw.githubusercontent.com/modem7/dotfiles/v1.0.0/install.sh)" sh --preset minimal --yes
+```
+
+From a clone you can run `python3 generator/zshgen.py` instead.
+
+### Path 2: the full modem7 bootstrap
+
+This is the author's own setup, and it makes more changes (WakaTime, bash history, `chsh`). On a fresh machine:
+
+```bash
+wget -q -O ~/.zshenv https://raw.githubusercontent.com/modem7/dotfiles/master/.zshenv && zsh
+```
+
+The bootstrap does this, once:
+
+1. Checks for `zsh`, `git`, `python3` and `wget`. On Debian/Ubuntu it offers to `apt-get install` anything missing (with confirmation); elsewhere it prints the manual command.
+2. Runs `zshgen --preset modem7 --add-plugin wakatime --yes` through `install.sh`. It does not replace files it did not create, and stops cleanly (safe to retry) if the download or generation fails.
+3. Installs the WakaTime CLI.
+4. Merges any existing bash history into zsh history.
+5. Sets zsh as your default shell with `chsh`.
+6. Creates `~/.zshenv_bootstrapped` so it never runs again.
+
+> The WakaTime API key is not included. Set it manually in `~/.wakatime.cfg` after first login.
+
+If you already have a `~/.zshrc` that zshgen did not create, the bootstrap stops instead of replacing it. Re-run with `ZSHGEN_FORCE=1` to back it up and replace it. To redo the bootstrap, delete `~/.zshenv_bootstrapped`.
+
+### Undo
+
+zshgen can undo its last install:
+
+```bash
+python3 generator/zshgen.py --restore
+```
+
+If you used the installer without a clone, download it again with `install.sh`, which passes arguments through:
+
+```bash
+sh -c "$(wget -qO- https://raw.githubusercontent.com/modem7/dotfiles/v1.0.0/install.sh)" sh --restore
+```
+
+This restores the files that were backed up and deletes the files that zshgen created from scratch. It does not undo `chsh`, and it does not remove antidote, the downloaded plugins or the files in the backup folder.
+
+## What does this change on my machine?
+
+`zshgen` writes these files in your home directory:
+
+| File | Contents |
+|---|---|
+| `~/.zshrc` | Main shell config: history, completion, aliases, antidote loading |
+| `~/.zsh_plugins.txt` | The plugin list antidote reads |
+| `~/.p10k.zsh` | Powerlevel10k prompt settings (only for presets that ship one, or after `p10k configure`) |
+
+On first start of the new shell, antidote itself is cloned into `~/.antidote`, and it builds `~/.zsh_plugins.zsh` and downloads the plugins.
+
+Safety rules:
+
+- Every run shows a diff first. `--dry-run` shows it and stops.
+- Files are backed up to `~/.zshgen-backup/<timestamp>/` before they are changed, together with a `restore.sh` script.
+- A file zshgen did not create is never replaced unless you confirm it or pass `--force`, and it is backed up first.
+- The generated `.zshrc` and `.p10k.zsh` are checked with `zsh -n` before anything is written.
+- Changing your default shell with `chsh` is opt-in: zshgen asks (default no) or you pass `--chsh`. The modem7 bootstrap runs `chsh` itself.
+- Nothing is run with `sudo` except installing missing `zsh` or `git`, after you confirm.
+
+## Presets
+
+| Preset | For | Theme |
+|---|---|---|
+| `minimal` | Small and fast: autosuggestions, completions, highlighting | Oh My Zsh `robbyrussell` |
+| `developer` | Git, archives, docker completion | p10k, configured on first run |
+| `sysadmin` | Servers: systemd, sudo, ansible, docker, safe `rm`/`cp`/`mv` aliases | p10k, configured on first run |
+| `modem7` | The author's own setup, 100k shared history | p10k, using this repo's `.p10k.zsh` |
+
+Run `python3 generator/zshgen.py --list-presets` to print them.
+
+## Generate your own: options
 
 | Option | Purpose |
 |---|---|
@@ -56,43 +141,71 @@ Or from a clone: `python3 generator/zshgen.py`.
 | `--restore` | Undo the last install from `~/.zshgen-backup/<timestamp>/` |
 | `--chsh` | Make zsh your default shell |
 
-Existing files are never replaced without a backup, and the generated `.zshrc` is checked with `zsh -n` before anything is written. To add your own plugin, alias group or option, edit the JSON in `generator/catalogue/` (plugins and aliases) or add a snippet under `generator/catalogue/snippets/`; see `generator/tests` for the checks every entry must pass.
+Other flags: `--home DIR` (install somewhere other than `$HOME`), `--backup-root DIR`, `--list-presets` and `--version`.
 
-## Bootstrap
+Exit codes: `0` success, `1` you declined the install (or a restore failed), `2` bad arguments or a refused replacement, `3` required packages missing, `4` the generated files failed the syntax check.
 
-On a fresh machine:
+To pin a different release, set `ZSHGEN_REF` (default `v1.0.0`) when running `install.sh`. To add your own plugin, alias group or option, edit the JSON in `generator/catalogue/` (plugins and aliases) or add a snippet under `generator/catalogue/snippets/`; see `generator/tests` for the checks every entry must pass.
 
-```bash
-wget -q -O ~/.zshenv https://raw.githubusercontent.com/modem7/dotfiles/master/.zshenv && zsh
-```
+## Troubleshooting
 
-> No need to install zsh first — the bootstrap will check for it and offer to install what's missing.
-
-The bootstrap will:
-1. Verify all prerequisites are installed (`zsh`, `git`, `python3`, `wget`) — on Debian/Ubuntu it offers to `apt-get install` anything missing (with confirmation); elsewhere it prints the manual command
-2. Run `zshgen --preset modem7` (with the WakaTime plugin) via `install.sh`, which backs up and replaces nothing it did not create, and aborts cleanly (no sentinel left behind, safe to retry) if the download or generation fails
-3. Install the WakaTime CLI
-4. Merge any existing bash history into zsh history
-5. Set zsh as your default shell via `chsh`
-6. Leave a sentinel file (`~/.zshenv_bootstrapped`) so it never runs again
-
-> **Note:** WakaTime API key is not included. Set it manually in `~/.wakatime.cfg` after first login.
-
-### Prerequisites
-
-The bootstrap checks for these automatically and exits with a clear error if any are missing:
+**`zsh`, `git` or `python3` not found.** Install them, then run the command again:
 
 ```bash
-sudo apt-get install -y zsh git python3 wget
+sudo apt-get install -y zsh git python3
 ```
 
-Optional tools with graceful degradation if absent: `pipx`, `bw` (Bitwarden CLI).
+zshgen needs Python 3.9 or newer. Linux only: on macOS or Windows it exits with an error.
+
+**Prompt icons look like boxes or question marks.** Powerlevel10k uses special symbols. Install a [Nerd Font](https://www.nerdfonts.com/) (for example MesloLGS NF, which p10k recommends) and select it in your terminal's font settings. Then run the p10k setup again:
+
+```bash
+p10k configure
+```
+
+**Nothing changed after installing.** Your current terminal still runs the old shell. Open a new terminal, or run:
+
+```bash
+exec zsh
+```
+
+**The first start is slow.** The first start clones antidote and downloads every plugin. Later starts use the cached bundle.
+
+**Something went wrong.** Undo the last install with `--restore` (see [Undo](#undo)).
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| Shell | The program that runs the commands you type. zsh and bash are shells. |
+| Prompt | The text shown before the cursor, such as `~/project main >`. |
+| Plugin | A bundle of aliases, completions or features loaded into the shell. |
+| Theme | A plugin that styles the prompt. |
+| Preset | A ready-made set of choices (plugins, theme, aliases, options) to start from. |
+| Alias | A short name for a longer command, such as `zshupdate`. |
+| Instant prompt | A p10k feature that draws the prompt immediately while plugins load. |
+| Static mode | antidote pre-builds one file of all plugins, so startup does not re-read each plugin. |
+| Nerd Font | A font that includes the icons p10k draws. |
+| `chsh` | The command that changes your default login shell. |
+
+## What is in this repo
+
+| File | Purpose |
+|---|---|
+| `.zshenv` | One-shot bootstrap: checks prerequisites, runs zshgen with the `modem7` preset, installs WakaTime, merges bash history, sets zsh as default shell |
+| `.zshrc` | Main shell config: plugins, history, keybindings, aliases |
+| `.zsh_plugins.txt` | antidote static plugin list |
+| `.p10k.zsh` | Powerlevel10k prompt configuration |
+| `install.sh` | curl-able zshgen stub (downloads a pinned release and runs it) |
+| `generator/` | The zshgen generator, catalogue, presets and tests |
+
+Features of the modem7 setup: Powerlevel10k with instant prompt, antidote in static mode, history tuned for multi-session use (100k entries, file locking, cross-session sharing), and completion, syntax highlighting and autosuggestions out of the box.
 
 ## Per-machine configuration
 
-Machine-specific settings go in `~/.zshenv.local` — this file is not committed to the repo and is sourced automatically if present.
+Machine-specific settings go in `~/.zshenv.local`. This file is not committed to the repo and is sourced automatically if present.
 
-Example — override the Docker Compose project directory on a different machine:
+Example: override the Docker Compose project directory on a different machine:
 
 ```zsh
 # ~/.zshenv.local
@@ -103,7 +216,7 @@ The default `DC_PROJECT_DIR` is `/mnt/docker/HDA`.
 
 ## Plugins
 
-Managed via antidote static mode. The bundle is only regenerated when `.zsh_plugins.txt` is newer than the compiled bundle, keeping shell startup fast.
+These are the plugins in this repo's own `.zsh_plugins.txt`. They are managed by antidote in static mode: the bundle is only regenerated when `.zsh_plugins.txt` is newer than the compiled bundle.
 
 <!-- PLUGINS_START -->
 | Plugin | Purpose |
@@ -130,6 +243,8 @@ Managed via antidote static mode. The bundle is only regenerated when `.zsh_plug
 <!-- PLUGINS_END -->
 
 ## Aliases
+
+These are in this repo's `.zshrc`. Entries marked *(commented)* are present but disabled.
 
 | Alias | Command |
 |---|---|
