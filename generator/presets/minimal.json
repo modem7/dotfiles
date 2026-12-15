@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "name": "minimal",
+  "desc": "Small and fast: Oh My Zsh default theme plus autosuggestions, completions, highlighting",
+  "theme": {"id": "robbyrussell"},
+  "plugins": ["zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
+  "aliases": {"groups": ["zsh"], "custom": {}},
+  "env": {},
+  "options": {"history": "basic", "shell": [], "completion": "basic", "extras": [], "highlight": "dim", "keys": "terminfo"}
+}

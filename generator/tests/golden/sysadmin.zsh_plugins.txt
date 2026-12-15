@@ -1,0 +1,15 @@
+# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker","navigation","safety"]},"desc":"Servers: systemd, sudo, ansible, docker, safe rm/cp/mv, p10k prompt (configured on first run)","env":{},"name":"sysadmin","options":{"completion":"styled","extras":["pipx"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-history","omz-sudo","omz-systemd","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"wizard"}}
+getantidote/use-omz
+ohmyzsh/ohmyzsh path:lib
+romkatv/powerlevel10k
+greymd/docker-zsh-completion
+ohmyzsh/ohmyzsh path:plugins/ansible
+ohmyzsh/ohmyzsh path:plugins/command-not-found
+ohmyzsh/ohmyzsh path:plugins/extract
+ohmyzsh/ohmyzsh path:plugins/git
+ohmyzsh/ohmyzsh path:plugins/history
+ohmyzsh/ohmyzsh path:plugins/sudo
+ohmyzsh/ohmyzsh path:plugins/systemd
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-completions
+zsh-users/zsh-syntax-highlighting

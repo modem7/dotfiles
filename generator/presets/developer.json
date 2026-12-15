@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "name": "developer",
+  "desc": "Git, archives, docker completion, p10k prompt (configured on first run)",
+  "theme": {"id": "p10k", "p10k_config": "wizard"},
+  "plugins": ["docker-completion", "omz-extract", "omz-git", "omz-gitfast", "omz-sudo", "you-should-use", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
+  "aliases": {"groups": ["zsh", "docker", "navigation"], "custom": {}},
+  "env": {},
+  "options": {"history": "multi-session", "shell": ["autocd"], "completion": "styled", "extras": ["pipx"], "highlight": "dim", "keys": "terminfo"}
+}

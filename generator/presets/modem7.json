@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "name": "modem7",
+  "desc": "modem7's own setup: p10k, docker/systemd tooling, 100k shared history",
+  "theme": {"id": "p10k", "p10k_config": "repo"},
+  "plugins": ["docker-completion", "omz-ansible", "omz-command-not-found", "omz-extract", "omz-git", "omz-gitfast", "omz-history", "omz-sudo", "omz-systemd", "omz-ubuntu", "you-should-use", "zsh-utils-completion", "zsh-utils-prompt", "zsh-utils-utility", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
+  "aliases": {"groups": ["zsh", "docker"], "custom": {}},
+  "env": {"DC_PROJECT_DIR": "/mnt/docker/HDA"},
+  "options": {"history": "multi-session", "shell": ["autocd", "correct"], "completion": "styled", "extras": ["pipx"], "highlight": "dim", "keys": "terminfo"}
+}

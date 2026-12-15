@@ -1,0 +1,4 @@
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets cursor root line)
+ZSH_HIGHLIGHT_STYLES[cursor]='bg=#4e4e4e'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#4e4e4e"

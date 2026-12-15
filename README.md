@@ -8,6 +8,8 @@
 
 Personal zsh configuration for Debian/Ubuntu-based machines. Designed for platform engineering workflows — Docker, systemd, git, and SSH-heavy environments.
 
+> **Want your own?** The repo includes `zshgen`, an interactive generator that builds a zsh + Oh My Zsh config from presets and options. See [Generate your own](#generate-your-own).
+
 ## Features
 
 - **[Powerlevel10k](https://github.com/romkatv/powerlevel10k)** prompt with instant prompt enabled
@@ -21,10 +23,34 @@ Personal zsh configuration for Debian/Ubuntu-based machines. Designed for platfo
 
 | File | Purpose |
 |---|---|
-| `.zshenv` | One-shot bootstrap — checks prerequisites, fetches dotfiles, installs WakaTime, merges bash history, sets zsh as default shell |
+| `.zshenv` | One-shot bootstrap — checks prerequisites, runs zshgen with the `modem7` preset, installs WakaTime, merges bash history, sets zsh as default shell |
 | `.zshrc` | Main shell config — plugins, history, keybindings, aliases |
 | `.zsh_plugins.txt` | antidote static plugin list |
 | `.p10k.zsh` | Powerlevel10k prompt configuration |
+| `install.sh` | curl-able zshgen stub (downloads a pinned release and runs it) |
+| `generator/` | The zshgen generator, catalogue, presets and tests |
+
+## Generate your own
+
+`zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3` (3.9+), `zsh` and `git`.
+
+```bash
+sh -c "$(wget -qO- https://raw.githubusercontent.com/modem7/dotfiles/v1.0.0/install.sh)"
+```
+
+Or from a clone: `python3 generator/zshgen.py`.
+
+| Option | Purpose |
+|---|---|
+| `--preset NAME` | Start from `modem7`, `minimal`, `developer`, `sysadmin` (see `--list-presets`) |
+| `--yes` | No prompts; use the preset as is (needs `--preset`) |
+| `--dry-run` | Show the diff and stop |
+| `--add-plugin ID` | Also enable a catalogue plugin (repeatable) |
+| `--force` | Replace existing files zshgen did not create (they are backed up first) |
+| `--restore` | Undo the last install from `~/.zshgen-backup/<timestamp>/` |
+| `--chsh` | Make zsh your default shell |
+
+Existing files are never replaced without a backup, and the generated `.zshrc` is checked with `zsh -n` before anything is written. To add your own plugin, alias group or option, edit the JSON in `generator/catalogue/` (plugins and aliases) or add a snippet under `generator/catalogue/snippets/`; see `generator/tests` for the checks every entry must pass.
 
 ## Bootstrap
 
@@ -38,7 +64,7 @@ wget -q -O ~/.zshenv https://raw.githubusercontent.com/modem7/dotfiles/master/.z
 
 The bootstrap will:
 1. Verify all prerequisites are installed (`zsh`, `git`, `python3`, `wget`) — on Debian/Ubuntu it offers to `apt-get install` anything missing (with confirmation); elsewhere it prints the manual command
-2. Fetch `.zshrc`, `.zsh_plugins.txt`, and `.p10k.zsh` from this repo, aborting cleanly (no sentinel left behind, safe to retry) if any download fails or comes back empty
+2. Run `zshgen --preset modem7` (with the WakaTime plugin) via `install.sh`, which backs up and replaces nothing it did not create, and aborts cleanly (no sentinel left behind, safe to retry) if the download or generation fails
 3. Install the WakaTime CLI
 4. Merge any existing bash history into zsh history
 5. Set zsh as your default shell via `chsh`
@@ -80,16 +106,17 @@ Managed via antidote static mode. The bundle is only regenerated when `.zsh_plug
 | `greymd/docker-zsh-completion` | Docker and Docker Compose CLI completion |
 | `ohmyzsh/ohmyzsh path:plugins/ansible` | Ansible completion and aliases |
 | `ohmyzsh/ohmyzsh path:plugins/command-not-found` | Suggests packages when a command is not found |
-| `ohmyzsh/ohmyzsh path:plugins/extract` | Universal archive extraction — `x file.tar.gz` for any format |
+| `ohmyzsh/ohmyzsh path:plugins/extract` | Universal archive extraction for any format |
 | `ohmyzsh/ohmyzsh path:plugins/git` | Git aliases and completion |
-| `ohmyzsh/ohmyzsh path:plugins/gitfast` | Faster git completion via optimised `_git` |
-| `ohmyzsh/ohmyzsh path:plugins/history` | History search aliases (`h`, `hs`, `hsi`) |
-| `ohmyzsh/ohmyzsh path:plugins/sudo` | Double-tap `Esc` to prepend sudo to the current command |
-| `ohmyzsh/ohmyzsh path:plugins/systemd` | systemctl shorthand aliases (`sc-status`, `sc-restart`, etc.) |
+| `ohmyzsh/ohmyzsh path:plugins/gitfast` | Faster git completion via optimised _git |
+| `ohmyzsh/ohmyzsh path:plugins/history` | History search aliases (h, hs, hsi) |
+| `ohmyzsh/ohmyzsh path:plugins/sudo` | Double-tap Esc to prepend sudo to the current command |
+| `ohmyzsh/ohmyzsh path:plugins/systemd` | systemctl shorthand aliases (sc-status, sc-restart, etc.) |
 | `ohmyzsh/ohmyzsh path:plugins/ubuntu` | apt/dpkg aliases for Ubuntu/Debian machines |
-| ~~`sobolevn/wakatime-zsh-plugin`~~ *(disabled)* | WakaTime time tracking *(enabled by bootstrap, commented out by default)* |
+| ~~`sobolevn/wakatime-zsh-plugin`~~ *(disabled)* | WakaTime time tracking for the shell |
 | `MichaelAquilina/zsh-you-should-use` | Reminds you when an alias exists for a typed command |
 | `belak/zsh-utils path:completion` | Additional completion utilities |
+| `belak/zsh-utils path:prompt` | Prompt helper utilities |
 | `belak/zsh-utils path:utility` | General shell utility functions |
 | `zsh-users/zsh-autosuggestions` | Fish-style inline command suggestions |
 | `zsh-users/zsh-completions` | Extended completion definitions not yet in zsh |

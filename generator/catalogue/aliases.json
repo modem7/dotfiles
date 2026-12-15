@@ -1,0 +1,8 @@
+[
+  {"id": "zsh", "desc": "zshconfig (edit .zshrc) and zshupdate (update plugins)", "needs_cmd": [], "needs_env": [], "aliases": {"zshconfig": "${EDITOR:-nano} ~/.zshrc", "zshupdate": "antidote update"}},
+  {"id": "docker", "desc": "dcprune and dive", "needs_cmd": ["docker"], "needs_env": [], "aliases": {"dcprune": "docker system prune -af --volumes", "dive": "docker run -it --rm -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive"}},
+  {"id": "compose-project", "desc": "dcup, dcdown, dcpull against a fixed Compose project directory", "needs_cmd": ["docker"], "needs_env": ["DC_PROJECT_DIR"], "aliases": {"dcup": "docker compose --project-directory ${DC_PROJECT_DIR} up -d --remove-orphans", "dcdown": "docker compose --project-directory ${DC_PROJECT_DIR} down", "dcpull": "docker compose --project-directory ${DC_PROJECT_DIR} pull"}},
+  {"id": "navigation", "desc": "Short directory-up aliases and ll", "needs_cmd": [], "needs_env": [], "aliases": {"..": "cd ..", "...": "cd ../..", "ll": "ls -lah"}},
+  {"id": "safety", "desc": "Confirm before rm, cp and mv overwrite", "needs_cmd": [], "needs_env": [], "aliases": {"rm": "rm -i", "cp": "cp -i", "mv": "mv -i"}},
+  {"id": "apt", "desc": "aptu (update) and aptup (update and upgrade)", "needs_cmd": ["apt-get"], "needs_env": [], "aliases": {"aptu": "sudo apt-get update", "aptup": "sudo apt-get update && sudo apt-get upgrade"}}
+]

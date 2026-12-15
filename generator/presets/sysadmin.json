@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "name": "sysadmin",
+  "desc": "Servers: systemd, sudo, ansible, docker, safe rm/cp/mv, p10k prompt (configured on first run)",
+  "theme": {"id": "p10k", "p10k_config": "wizard"},
+  "plugins": ["docker-completion", "omz-ansible", "omz-command-not-found", "omz-extract", "omz-git", "omz-history", "omz-sudo", "omz-systemd", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
+  "aliases": {"groups": ["zsh", "docker", "navigation", "safety"], "custom": {}},
+  "env": {},
+  "options": {"history": "multi-session", "shell": ["autocd", "correct"], "completion": "styled", "extras": ["pipx"], "highlight": "dim", "keys": "terminfo"}
+}

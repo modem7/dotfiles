@@ -6,6 +6,7 @@ on:
     paths:
       - .zsh_plugins.txt
       - scripts/update_plugins_readme.py
+      - generator/catalogue/plugins.json
 
 jobs:
   update-readme:
