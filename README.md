@@ -236,21 +236,17 @@ These are the plugins in this repo's own `.zsh_plugins.txt`. They are managed by
 | Plugin | Purpose |
 |---|---|
 | `romkatv/powerlevel10k` | Prompt theme with instant prompt support |
+| `romkatv/zsh-defer` | Runs slow commands after the first prompt (used to defer completions) |
 | `greymd/docker-zsh-completion` | Docker and Docker Compose CLI completion |
 | `ohmyzsh/ohmyzsh path:plugins/ansible` | Ansible completion and aliases |
-| `ohmyzsh/ohmyzsh path:plugins/command-not-found` | Suggests packages when a command is not found |
 | `ohmyzsh/ohmyzsh path:plugins/extract` | Universal archive extraction for any format |
 | `ohmyzsh/ohmyzsh path:plugins/git` | Git aliases and completion |
 | `ohmyzsh/ohmyzsh path:plugins/gitfast` | Faster git completion via optimised _git |
-| `ohmyzsh/ohmyzsh path:plugins/history` | History search aliases (h, hs, hsi) |
-| `ohmyzsh/ohmyzsh path:plugins/pip` | pip completion and aliases |
-| `ohmyzsh/ohmyzsh path:plugins/safe-paste` | Pasted text is not executed until you press Enter |
 | `ohmyzsh/ohmyzsh path:plugins/ssh` | ssh host completion from config and known_hosts |
 | `ohmyzsh/ohmyzsh path:plugins/sudo` | Double-tap Esc to prepend sudo to the current command |
 | `ohmyzsh/ohmyzsh path:plugins/systemd` | systemctl shorthand aliases (sc-status, sc-restart, etc.) |
 | `ohmyzsh/ohmyzsh path:plugins/tmux` | tmux aliases and helpers |
-| `ohmyzsh/ohmyzsh path:plugins/ubuntu` | apt/dpkg aliases for Ubuntu/Debian machines |
-| `ohmyzsh/ohmyzsh path:plugins/vscode` | VS Code aliases (vsc, vsca, vscd ...) |
+| `ohmyzsh/ohmyzsh path:plugins/colored-man-pages` | Colours man pages |
 | ~~`sobolevn/wakatime-zsh-plugin`~~ *(disabled)* | WakaTime time tracking for the shell |
 | `MichaelAquilina/zsh-you-should-use` | Reminds you when an alias exists for a typed command |
 | `modem7/zsh-insulter` | Insults you when a command fails |

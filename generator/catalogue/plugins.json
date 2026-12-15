@@ -1,6 +1,7 @@
 [
   {"id": "omz-use", "line": "getantidote/use-omz", "desc": "Lets antidote load Oh My Zsh plugins", "category": "core", "order": 10, "requires": [], "conflicts": [], "needs_cmd": [], "default": false, "hidden": true},
   {"id": "omz-lib", "line": "ohmyzsh/ohmyzsh path:lib", "desc": "Oh My Zsh core library", "category": "core", "order": 11, "requires": ["omz-use"], "conflicts": [], "needs_cmd": [], "default": false, "hidden": true},
+  {"id": "zsh-defer", "line": "romkatv/zsh-defer", "desc": "Runs slow commands after the first prompt (used to defer completions)", "category": "utility", "order": 20, "requires": [], "conflicts": [], "needs_cmd": [], "default": false},
   {"id": "docker-completion", "line": "greymd/docker-zsh-completion", "desc": "Docker and Docker Compose CLI completion", "category": "containers", "order": 30, "requires": [], "conflicts": [], "needs_cmd": ["docker"], "default": false},
   {"id": "omz-ansible", "line": "ohmyzsh/ohmyzsh path:plugins/ansible", "desc": "Ansible completion and aliases", "category": "devops", "order": 40, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": ["ansible"], "default": false},
   {"id": "omz-command-not-found", "line": "ohmyzsh/ohmyzsh path:plugins/command-not-found", "desc": "Suggests packages when a command is not found", "category": "system", "order": 41, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": [], "default": false},
@@ -16,6 +17,7 @@
   {"id": "omz-safe-paste", "line": "ohmyzsh/ohmyzsh path:plugins/safe-paste", "desc": "Pasted text is not executed until you press Enter", "category": "utility", "order": 52, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": [], "default": false},
   {"id": "omz-ssh", "line": "ohmyzsh/ohmyzsh path:plugins/ssh", "desc": "ssh host completion from config and known_hosts", "category": "system", "order": 53, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": ["ssh"], "default": false},
   {"id": "omz-tmux", "line": "ohmyzsh/ohmyzsh path:plugins/tmux", "desc": "tmux aliases and helpers", "category": "utility", "order": 54, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": ["tmux"], "default": false},
+  {"id": "omz-colored-man-pages", "line": "ohmyzsh/ohmyzsh path:plugins/colored-man-pages", "desc": "Colours man pages", "category": "utility", "order": 56, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": [], "default": false},
   {"id": "omz-vscode", "line": "ohmyzsh/ohmyzsh path:plugins/vscode", "desc": "VS Code aliases (vsc, vsca, vscd ...)", "category": "utility", "order": 55, "requires": ["omz-lib"], "conflicts": [], "needs_cmd": ["code"], "default": false},
   {"id": "wakatime", "line": "sobolevn/wakatime-zsh-plugin", "desc": "WakaTime time tracking for the shell", "category": "utility", "order": 50, "requires": [], "conflicts": [], "needs_cmd": [], "default": false},
   {"id": "you-should-use", "line": "MichaelAquilina/zsh-you-should-use", "desc": "Reminds you when an alias exists for a typed command", "category": "utility", "order": 60, "requires": [], "conflicts": [], "needs_cmd": [], "default": false},

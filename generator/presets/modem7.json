@@ -3,8 +3,8 @@
   "name": "modem7",
   "desc": "modem7's own setup: p10k, docker/systemd tooling, 100k shared history",
   "theme": {"id": "p10k", "p10k_config": "repo"},
-  "plugins": ["docker-completion", "omz-ansible", "omz-command-not-found", "omz-extract", "omz-git", "omz-gitfast", "omz-history", "omz-pip", "omz-safe-paste", "omz-ssh", "omz-sudo", "omz-systemd", "omz-tmux", "omz-ubuntu", "omz-vscode", "you-should-use", "zsh-insulter", "zsh-utils-completion", "zsh-utils-prompt", "zsh-utils-utility", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
+  "plugins": ["zsh-defer", "docker-completion", "omz-ansible", "omz-extract", "omz-git", "omz-gitfast", "omz-ssh", "omz-sudo", "omz-systemd", "omz-tmux", "omz-colored-man-pages", "you-should-use", "zsh-insulter", "zsh-utils-completion", "zsh-utils-prompt", "zsh-utils-utility", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
   "aliases": {"groups": ["zsh", "docker"], "custom": {}},
   "env": {"DC_PROJECT_DIR": "/mnt/docker/HDA"},
-  "options": {"history": "multi-session", "shell": ["autocd", "correct"], "completion": "styled", "extras": ["pipx", "no-pager", "pip-break-system", "pyup", "dc-compose", "bwu", "mkcd", "bak", "gsync", "zshcheck", "zshup"], "highlight": "dim", "keys": "terminfo"}
+  "options": {"history": "multi-session", "shell": ["autocd", "correct"], "completion": "styled", "extras": ["pipx", "no-pager", "pip-break-system", "pyup", "dc-compose", "bwu", "mkcd", "bak", "gsync", "zshcheck", "zshup"], "highlight": "dim", "keys": "arrows-history"}
 }

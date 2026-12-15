@@ -67,12 +67,14 @@ else
   compinit -C
 fi
 
-# pipx completions
-if command -v pipx &>/dev/null; then
+# pipx completions (deferred until after the first prompt when zsh-defer is loaded)
+_pipx_completions() {
+  command -v pipx &>/dev/null || return 0
   autoload -U bashcompinit
   bashcompinit
   eval "$(register-python-argcomplete pipx)"
-fi
+}
+if (( $+functions[zsh-defer] )); then zsh-defer _pipx_completions; else _pipx_completions; fi
 
 typeset -gA ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets cursor root line)
