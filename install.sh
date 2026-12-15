@@ -14,7 +14,6 @@ die() {
 
 [ "$(uname -s)" = "Linux" ] || die "Linux only."
 command -v python3 >/dev/null 2>&1 || die "python3 is required (e.g. sudo apt-get install -y python3)."
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || die "python3 3.9 or newer is required."
 command -v tar >/dev/null 2>&1 || die "tar is required."
 
 if command -v wget >/dev/null 2>&1; then

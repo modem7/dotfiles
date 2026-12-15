@@ -40,7 +40,7 @@ How they fit: zsh starts and reads `.zshrc`. `.zshrc` asks antidote to load the 
 
 ## Quick start
 
-You need Linux, `python3` 3.9 or newer, `git` and `zsh`. If `zsh` or `git` is missing, `zshgen` offers to install it with `sudo` (it asks first). Either path below needs `wget` or `curl`.
+You need Linux, `python3`, `git` and `zsh`. If `zsh` or `git` is missing, `zshgen` offers to install it with `sudo` (it asks first). Either path below needs `wget` or `curl`.
 
 ### Path 1: generate your own config (recommended)
 
@@ -162,7 +162,7 @@ To pin a different release, set `ZSHGEN_REF` (default `v1.0.0`) when running `in
 sudo apt-get install -y zsh git python3
 ```
 
-zshgen needs Python 3.9 or newer. Linux only: on macOS or Windows it exits with an error.
+zshgen needs Python 3. Linux only: on macOS or Windows it exits with an error.
 
 **Prompt icons look like boxes or question marks.** Powerlevel10k uses special symbols. Install a [Nerd Font](https://www.nerdfonts.com/) (for example MesloLGS NF, which p10k recommends) and select it in your terminal's font settings. Then run the p10k setup again:
 

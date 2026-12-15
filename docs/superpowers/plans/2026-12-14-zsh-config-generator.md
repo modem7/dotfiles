@@ -6,14 +6,14 @@
 
 **Architecture:** A stdlib-only Python 3 program in `generator/`. Options live in JSON catalogues plus per-bundle `.zsh` snippet files; presets are saved answer sets. `resolve.py` validates answers and resolves plugin dependencies, `render.py` turns answers into file contents, `install.py` stages, syntax-checks, diffs, backs up and installs them, `wizard.py` collects answers, `zshgen.py` is the CLI. `install.sh` is the curl-able stub; `.zshenv` becomes a thin wrapper around it.
 
-**Tech Stack:** Python 3.9+ (stdlib only), pytest (dev/CI only), zsh, POSIX sh, GitHub Actions.
+**Tech Stack:** Python 3 (stdlib only), pytest (dev/CI only), zsh, POSIX sh, GitHub Actions.
 
 **Spec:** `docs/superpowers/specs/2026-12-14-zsh-config-generator-design.md`
 
 ## Global Constraints
 
 - Linux only; detect with `platform.system()` and `/etc/os-release`.
-- Generator runtime is Python 3.9+ standard library only. pytest is dev/CI only.
+- Generator runtime is Python 3 standard library only. pytest is dev/CI only.
 - Every value emitted into shell is quoted with `shlex.quote`; alias names match `^[A-Za-z0-9_.-]+$`, env names `^[A-Za-z_][A-Za-z0-9_]*$`.
 - Generated `.zshrc` and `.zsh_plugins.txt` start with a first line `# zshgen: v<VERSION> answers=<one-line JSON>`.
 - Never overwrite an existing file without a diff preview and a timestamped backup in `~/.zshgen-backup/<timestamp>/` with a `restore.sh`.
@@ -1963,7 +1963,6 @@ die() {
 
 [ "$(uname -s)" = "Linux" ] || die "Linux only."
 command -v python3 >/dev/null 2>&1 || die "python3 is required (e.g. sudo apt-get install -y python3)."
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || die "python3 3.9 or newer is required."
 command -v tar >/dev/null 2>&1 || die "tar is required."
 
 if command -v wget >/dev/null 2>&1; then
@@ -2166,7 +2165,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        python-version: ["3.9", "3.14"]
+        python-version: ["3.14"]
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -2243,7 +2242,7 @@ Add this section before `## Bootstrap`:
 ```markdown
 ## Generate your own
 
-`zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3` (3.9+), `zsh` and `git`.
+`zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3`, `zsh` and `git`.
 
 ```bash
 sh -c "$(wget -qO- https://raw.githubusercontent.com/modem7/dotfiles/v1.0.0/install.sh)"
@@ -2271,7 +2270,7 @@ Append to `docs/superpowers/specs/2026-12-14-zsh-config-generator-design.md`:
 ```markdown
 ## Implementation notes (deviations from the design above)
 
-- Python floor is 3.9; modules are flat in `generator/` (`catalogue`, `resolve`, `render`, `install`, `prereqs`, `wizard`, `zshgen`) instead of a single `zshgen.py`.
+- Python 3 only; modules are flat in `generator/` (`catalogue`, `resolve`, `render`, `install`, `prereqs`, `wizard`, `zshgen`) instead of a single `zshgen.py`.
 - Option bundles are snippet files under `generator/catalogue/snippets/<category>/<bundle>.zsh`, not inline JSON. Only two static templates exist (`10-p10k-instant.zsh`, `20-antidote.zsh`); there is no placeholder substitution.
 - `needs_cmd` hides an alias group when the command is absent. For plugins it only annotates the entry and removes it from the defaults.
 - Extra CLI flags: `--force`, `--add-plugin`, `--chsh`, `--list-presets`, `--restore`. Without `--force` a file that zshgen did not create makes `--yes` runs exit 2.
