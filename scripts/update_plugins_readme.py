@@ -56,6 +56,16 @@ def load_cache() -> dict[str, str]:
     return {}
 
 
+CATALOGUE_FILE = REPO_ROOT / "generator" / "catalogue" / "plugins.json"
+
+
+def load_catalogue_descriptions() -> dict[str, str]:
+    """Descriptions maintained in the generator catalogue win over the cache."""
+    if not CATALOGUE_FILE.exists():
+        return {}
+    return {e["line"]: e["desc"] for e in json.loads(CATALOGUE_FILE.read_text()) if e.get("desc")}
+
+
 def save_cache(cache: dict[str, str]) -> None:
     CACHE_FILE.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n")
 
@@ -147,7 +157,7 @@ def update_readme(readme: Path, table: str) -> bool:
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN")
     plugins = parse_plugins(PLUGINS_FILE)
-    cache = load_cache()
+    cache = {**load_cache(), **load_catalogue_descriptions()}
     descriptions = get_descriptions(plugins, cache, token)
     table = build_table(plugins, descriptions)
     update_readme(README_FILE, table)

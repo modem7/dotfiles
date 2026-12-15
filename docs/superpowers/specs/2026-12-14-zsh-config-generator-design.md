@@ -106,3 +106,12 @@ No personal values are baked in. `DC_PROJECT_DIR`, the `nano` editor alias and W
 - A config-file/profile renderer (a `--save-profile` flag may follow later).
 - macOS, Windows and WSL-specific handling.
 - Prompt themes beyond p10k and a small set of omz themes in the first release.
+
+## Implementation notes (deviations from the design above)
+
+- Python floor is 3.9; modules are flat in `generator/` (`catalogue`, `resolve`, `render`, `install`, `prereqs`, `wizard`, `zshgen`) instead of a single `zshgen.py`.
+- Option bundles are snippet files under `generator/catalogue/snippets/<category>/<bundle>.zsh`, not inline JSON. Only two static templates exist (`10-p10k-instant.zsh`, `20-antidote.zsh`); there is no placeholder substitution.
+- `needs_cmd` hides an alias group when the command is absent. For plugins it only annotates the entry and removes it from the defaults.
+- Extra CLI flags: `--force`, `--add-plugin`, `--chsh`, `--list-presets`, `--restore`. Without `--force` a file that zshgen did not create makes `--yes` runs exit 2.
+- CI lives in a new `.github/workflows/generator.yml` rather than `lint.yml`.
+- `scripts/update_plugins_readme.py` takes descriptions from the catalogue first, then its cache.
