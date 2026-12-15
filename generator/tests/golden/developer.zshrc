@@ -42,6 +42,7 @@ setopt HIST_IGNORE_SPACE      # Ignore commands that start with space.
 setopt HIST_REDUCE_BLANKS     # Remove superfluous blanks before recording entry.
 setopt HIST_SAVE_NO_DUPS      # Don't write duplicate entries in the history file.
 setopt HIST_VERIFY            # Show command with history expansion to user before running it.
+setopt INC_APPEND_HISTORY     # Write to the history file immediately, not when the shell exits.
 setopt SHARE_HISTORY          # Share history across sessions (implies incremental append).
 unsetopt HIST_BEEP            # Don't beep when hitting the end of history.
 
