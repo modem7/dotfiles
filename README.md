@@ -162,7 +162,7 @@ To pin a different release, set `ZSHGEN_REF` (default `v1.0.0`) when running `in
 sudo apt-get install -y zsh git python3
 ```
 
-zshgen needs Python 3.9 or newer. Linux only: on macOS or Windows it exits with an error.
+zshgen needs Python 3. Linux only: on macOS or Windows it exits with an error.
 
 **Prompt icons look like boxes or question marks.** Powerlevel10k uses special symbols. Install a [Nerd Font](https://www.nerdfonts.com/) (for example MesloLGS NF, which p10k recommends) and select it in your terminal's font settings. Then run the p10k setup again:
 
