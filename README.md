@@ -42,6 +42,13 @@ How they fit: zsh starts and reads `.zshrc`. `.zshrc` asks antidote to load the 
 
 You need Linux, `python3` 3.9 or newer, `git` and `zsh`. If `zsh` or `git` is missing, `zshgen` offers to install it with `sudo` (it asks first). Either path below needs `wget` or `curl`.
 
+### Fonts
+
+The prompt uses icons that ordinary fonts do not have, so install a [Nerd Font](https://www.nerdfonts.com/) in the terminal you connect from, not on the server, and select it in that terminal's settings. Without one you see empty boxes instead of icons.
+
+- Download from [nerdfonts.com/font-downloads](https://www.nerdfonts.com/font-downloads) or the [nerd-fonts releases](https://github.com/ryanoasis/nerd-fonts/releases/latest) (for example `JetBrainsMono` or `FiraCode`).
+- Powerlevel10k's recommended font is MesloLGS NF, available from the [powerlevel10k font instructions](https://github.com/romkatv/powerlevel10k#meslolgs-nf).
+
 ### Path 1: generate your own config (recommended)
 
 Run the installer. It downloads the pinned `v1.0.0` release of zshgen and starts it:
