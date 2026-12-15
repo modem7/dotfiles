@@ -243,11 +243,17 @@ These are the plugins in this repo's own `.zsh_plugins.txt`. They are managed by
 | `ohmyzsh/ohmyzsh path:plugins/git` | Git aliases and completion |
 | `ohmyzsh/ohmyzsh path:plugins/gitfast` | Faster git completion via optimised _git |
 | `ohmyzsh/ohmyzsh path:plugins/history` | History search aliases (h, hs, hsi) |
+| `ohmyzsh/ohmyzsh path:plugins/pip` | pip completion and aliases |
+| `ohmyzsh/ohmyzsh path:plugins/safe-paste` | Pasted text is not executed until you press Enter |
+| `ohmyzsh/ohmyzsh path:plugins/ssh` | ssh host completion from config and known_hosts |
 | `ohmyzsh/ohmyzsh path:plugins/sudo` | Double-tap Esc to prepend sudo to the current command |
 | `ohmyzsh/ohmyzsh path:plugins/systemd` | systemctl shorthand aliases (sc-status, sc-restart, etc.) |
+| `ohmyzsh/ohmyzsh path:plugins/tmux` | tmux aliases and helpers |
 | `ohmyzsh/ohmyzsh path:plugins/ubuntu` | apt/dpkg aliases for Ubuntu/Debian machines |
+| `ohmyzsh/ohmyzsh path:plugins/vscode` | VS Code aliases (vsc, vsca, vscd ...) |
 | ~~`sobolevn/wakatime-zsh-plugin`~~ *(disabled)* | WakaTime time tracking for the shell |
 | `MichaelAquilina/zsh-you-should-use` | Reminds you when an alias exists for a typed command |
+| `modem7/zsh-insulter` | Insults you when a command fails |
 | `belak/zsh-utils path:completion` | Additional completion utilities |
 | `belak/zsh-utils path:prompt` | Prompt helper utilities |
 | `belak/zsh-utils path:utility` | General shell utility functions |
