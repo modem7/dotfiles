@@ -1,8 +1,12 @@
 # One-shot bootstrap — runs once on first zsh login, then self-disables.
 # Usage: drop this file as ~/.zshenv on a new machine (after installing zsh).
-# It will fetch .zshrc, .zsh_plugins.txt, and .p10k.zsh from your dotfiles
-# repo, install WakaTime, merge bash history, then leave a sentinel so it
-# never runs again.
+# It generates .zshrc, .zsh_plugins.txt and .p10k.zsh with zshgen (the modem7
+# preset, plus the WakaTime plugin), installs WakaTime, merges bash history,
+# then leaves a sentinel so it never runs again. To build your own config,
+# run install.sh without --yes instead (see README: "Generate your own").
+#
+# Existing ~/.zshrc etc. that zshgen did not create are NOT replaced; re-run
+# with ZSHGEN_FORCE=1 to back them up and replace them.
 #
 # NOTE: WakaTime API key is NOT included here — set it manually in ~/.wakatime.cfg
 # after first login.
@@ -48,55 +52,33 @@ if [[ ! -f "$_BOOTSTRAP_SENTINEL" ]]; then
   fi
   echo ">>> Prerequisites OK"
 
-  # 1. Fetch dotfiles
-  echo ">>> Fetching dotfiles..."
-  _dotfiles_base="https://raw.githubusercontent.com/modem7/dotfiles/master"
-
-  _dotfiles_fetch() {
-    if [[ -z "$1" || -z "$2" ]]; then
-      echo "ERROR: _dotfiles_fetch called with a missing argument — aborting bootstrap"
-      return 1
-    fi
-    if ! wget -q -O "$1" "$2"; then
-      echo "ERROR: Failed to download ${2##*/} — aborting bootstrap"
-      rm -f "$1"  # noka: ZC1059 — guarded non-empty by the check at the top of this function
-      return 1
-    fi
-    if [[ ! -s "$1" ]]; then
-      echo "ERROR: ${2##*/} downloaded empty — aborting bootstrap"
-      rm -f "$1"  # noka: ZC1059 — guarded non-empty by the check at the top of this function
-      return 1
-    fi
-  }
-
-  if ! _dotfiles_fetch ~/.zshrc "${_dotfiles_base}/.zshrc"; then
-    unset -f _dotfiles_fetch
+  # 1. Generate dotfiles with zshgen (backs up anything it replaces)
+  echo ">>> Generating dotfiles..."
+  _zshgen_ref="${ZSHGEN_REF:-v1.0.0}"
+  _zshgen_sh="$(mktemp)"
+  if ! wget -q -O "$_zshgen_sh" "https://raw.githubusercontent.com/modem7/dotfiles/${_zshgen_ref}/install.sh" || [[ ! -s "$_zshgen_sh" ]]; then
+    echo "ERROR: Failed to download install.sh (${_zshgen_ref}) — aborting bootstrap"
+    rm -f "$_zshgen_sh"  # noka: ZC1059 — mktemp result, set just above
     return 1
   fi
-  if ! _dotfiles_fetch ~/.zsh_plugins.txt "${_dotfiles_base}/.zsh_plugins.txt"; then
-    unset -f _dotfiles_fetch
+  if ! ZSHGEN_REF="$_zshgen_ref" sh "$_zshgen_sh" --preset modem7 --add-plugin wakatime --yes ${ZSHGEN_FORCE:+--force}; then
+    echo "ERROR: zshgen failed — aborting bootstrap (safe to retry)"
+    rm -f "$_zshgen_sh"  # noka: ZC1059 — mktemp result, set just above
     return 1
   fi
-  if ! _dotfiles_fetch ~/.p10k.zsh "${_dotfiles_base}/.p10k.zsh"; then
-    unset -f _dotfiles_fetch
-    return 1
-  fi
-  unset -f _dotfiles_fetch
+  rm -f "$_zshgen_sh"  # noka: ZC1059 — mktemp result, set just above
 
   # 2. Install WakaTime CLI
   echo ">>> Installing WakaTime..."
   python3 -c "$(wget -q -O - https://raw.githubusercontent.com/wakatime/vim-wakatime/master/scripts/install_cli.py)"
 
-  # 3. Enable WakaTime plugin in .zsh_plugins.txt (uncomment the sobolevn line)
-  sed -i 's/^# sobolevn\/wakatime-zsh-plugin/sobolevn\/wakatime-zsh-plugin/' ~/.zsh_plugins.txt
-
-  # 4. Merge bash history into zsh history
+  # 3. Merge bash history into zsh history
   echo ">>> Merging bash history..."
   if [[ -f ~/.bash_history ]]; then
     sort ~/.bash_history | uniq | awk '{print ": :0:;"$0}' >> ~/.zsh_history
   fi
 
-  # 5. Set zsh as default shell
+  # 4. Set zsh as default shell
   echo ">>> Setting zsh as default shell..."
   if [[ "$SHELL" != "$(which zsh)" ]]; then
     if chsh -s "$(which zsh)"; then
@@ -109,7 +91,7 @@ if [[ ! -f "$_BOOTSTRAP_SENTINEL" ]]; then
     echo "    zsh is already the default shell."
   fi
 
-  # 6. Mark bootstrap as complete
+  # 5. Mark bootstrap as complete
   touch "$_BOOTSTRAP_SENTINEL"
   echo "=== Bootstrap complete! ==="
   echo "    Remember to add your WakaTime API key to ~/.wakatime.cfg"
