@@ -21,7 +21,7 @@
     {"id": "mkcd", "desc": "mkcd: mkdir -p then cd"},
     {"id": "bak", "desc": "bak: copy a file to name.bak-YYYYMMDD"},
     {"id": "gsync", "desc": "gsync: checkout default branch, pull, delete merged local branches"},
-    {"id": "zshup", "desc": "zshup: antidote update, pyup (if enabled) and apt update"}
+    {"id": "zshup", "desc": "zshup: antidote update, pyup (if enabled), then aptitude update/safe-upgrade (or apt update)"}
   ]},
   "highlight": {"title": "Highlight colours", "order": 45, "multi": false, "bundles": [
     {"id": "dim", "desc": "Dim grey autosuggestions and cursor highlight"}
