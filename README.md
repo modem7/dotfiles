@@ -32,7 +32,7 @@ Personal zsh configuration for Debian/Ubuntu-based machines. Designed for platfo
 
 ## Generate your own
 
-`zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3` (3.9+), `zsh` and `git`.
+`zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3`, `zsh` and `git`.
 
 ```bash
 sh -c "$(wget -qO- https://raw.githubusercontent.com/modem7/dotfiles/v1.0.0/install.sh)"
