@@ -11,8 +11,11 @@
     {"id": "basic", "desc": "Menu selection and a plain compinit"},
     {"id": "styled", "desc": "Coloured menu, hidden dot-dirs, compinit cache refreshed daily"}
   ]},
-  "extras": {"title": "Extra completions", "order": 42, "multi": true, "bundles": [
-    {"id": "pipx", "desc": "pipx tab completion (only if pipx is installed)"}
+  "extras": {"title": "Extras", "order": 42, "multi": true, "bundles": [
+    {"id": "pipx", "desc": "pipx tab completion (only if pipx is installed)"},
+    {"id": "no-pager", "desc": "GIT_PAGER and GLAB_PAGER set to cat (no pager)"},
+    {"id": "pyup", "desc": "pyup function: upgrade uv itself and all uv/pipx tools"},
+    {"id": "pip-break-system", "desc": "PIP_BREAK_SYSTEM_PACKAGES=1 (pip may modify distro-managed Python)"}
   ]},
   "highlight": {"title": "Highlight colours", "order": 45, "multi": false, "bundles": [
     {"id": "dim", "desc": "Dim grey autosuggestions and cursor highlight"}

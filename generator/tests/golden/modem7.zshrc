@@ -1,4 +1,4 @@
-# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-sudo","omz-systemd","omz-ubuntu","you-should-use","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
+# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-sudo","omz-systemd","omz-ubuntu","you-should-use","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -73,6 +73,44 @@ if command -v pipx &>/dev/null; then
   bashcompinit
   eval "$(register-python-argcomplete pipx)"
 fi
+
+# Print CLI output straight to the terminal instead of a pager
+export GLAB_PAGER=cat
+export GIT_PAGER=cat
+
+pyup() {
+  # Upgrade uv itself, then all Python CLI tools managed by uv and/or pipx
+  local rc=0
+  local found=0
+
+  # uv itself (standalone install only)
+  if (( $+commands[uv] )); then
+    found=1
+    echo "==> uv self update"
+    uv self update || echo "uv self update skipped (not a standalone install)"
+
+    echo "==> uv tool upgrade --all"
+    uv tool upgrade --all || rc=1
+  fi
+
+  # pipx tools
+  if (( $+commands[pipx] )); then
+    found=1
+    echo "==> pipx upgrade-all"
+    pipx upgrade-all || rc=1
+  fi
+
+  # Fail if neither is installed
+  if (( ! found )); then
+    echo "Neither uv nor pipx found in PATH"
+    return 1
+  fi
+
+  return $rc
+}
+
+# Let pip install into a distro-managed (PEP 668) Python
+export PIP_BREAK_SYSTEM_PACKAGES=1
 
 typeset -gA ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets cursor root line)
