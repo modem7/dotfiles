@@ -6,5 +6,5 @@ zshup() {
     pyup
   fi
   echo "==> apt update"
-  sudo apt update && apt list --upgradable 2>/dev/null
+  sudo apt update && apt list --upgradable 2>/dev/null # noka: ZC1047
 }

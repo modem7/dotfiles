@@ -178,7 +178,8 @@ bwu() {
 # Make a directory (and parents) then cd into it
 mkcd() {
   [[ -n "$1" ]] || { echo "usage: mkcd <dir>"; return 1; }
-  mkdir -p -- "$1" && cd -- "$1"
+  mkdir -p -- "$1" || return
+  cd -- "$1" || return
 }
 
 # Copy a file or directory to <name>.bak-YYYYMMDD
@@ -210,7 +211,7 @@ zshup() {
     pyup
   fi
   echo "==> apt update"
-  sudo apt update && apt list --upgradable 2>/dev/null
+  sudo apt update && apt list --upgradable 2>/dev/null # noka: ZC1047
 }
 
 # Aliases
