@@ -1,4 +1,4 @@
-# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-sudo","omz-systemd","omz-ubuntu","you-should-use","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
+# zshgen: v1.0.0 answers={"aliases":{"custom":{},"groups":["zsh","docker"]},"desc":"modem7's own setup: p10k, docker/systemd tooling, 100k shared history","env":{"DC_PROJECT_DIR":"/mnt/docker/HDA"},"name":"modem7","options":{"completion":"styled","extras":["pipx","no-pager","pip-break-system","pyup","dc-compose","bwu","mkcd","bak","gsync","zshup"],"highlight":"dim","history":"multi-session","keys":"terminfo","shell":["autocd","correct"]},"plugins":["docker-completion","omz-ansible","omz-command-not-found","omz-extract","omz-git","omz-gitfast","omz-history","omz-sudo","omz-systemd","omz-ubuntu","you-should-use","zsh-utils-completion","zsh-utils-prompt","zsh-utils-utility","zsh-autosuggestions","zsh-completions","zsh-syntax-highlighting"],"schema":1,"theme":{"id":"p10k","p10k_config":"repo"}}
 
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
@@ -111,6 +111,58 @@ pyup() {
 
 # Let pip install into a distro-managed (PEP 668) Python
 export PIP_BREAK_SYSTEM_PACKAGES=1
+
+# Docker Compose helpers (stack/service names are optional arguments)
+dcup() { docker compose --project-directory "${DC_PROJECT_DIR}" up -d --remove-orphans "$@"; }
+dcdown() { docker compose --project-directory "${DC_PROJECT_DIR}" down "$@"; }
+dcpull() { docker compose --project-directory "${DC_PROJECT_DIR}" pull "$@"; }
+dclogs() { docker compose --project-directory "${DC_PROJECT_DIR}" logs -f --tail=100 "$@"; }
+
+# Unlock Bitwarden, export the session for this shell and sync
+bwu() {
+  local session
+  session=$(bw unlock --raw) || return 1
+  export BW_SESSION="$session"
+  bw sync -f
+}
+
+# Make a directory (and parents) then cd into it
+mkcd() {
+  [[ -n "$1" ]] || { echo "usage: mkcd <dir>"; return 1; }
+  mkdir -p -- "$1" && cd -- "$1"
+}
+
+# Copy a file or directory to <name>.bak-YYYYMMDD
+bak() {
+  [[ -e "$1" ]] || { echo "usage: bak <file-or-dir>"; return 1; }
+  cp -a -- "$1" "${1%/}.bak-$(date +%Y%m%d)"
+}
+
+# Switch to the default branch, pull, and delete local branches already merged into it
+gsync() {
+  local def branch
+  git rev-parse --git-dir &>/dev/null || { echo "not a git repository"; return 1; }
+  def=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null) || {
+    echo "origin/HEAD is not set (try: git remote set-head origin -a)"
+    return 1
+  }
+  def=${def#origin/}
+  git checkout "$def" && git pull --ff-only --prune || return 1
+  for branch in ${(f)"$(git branch --merged "$def" --format='%(refname:short)')"}; do
+    [[ "$branch" == "$def" ]] || git branch -d "$branch"
+  done
+}
+
+# Update everything in one go: zsh plugins, uv/pipx tools (if pyup is loaded), apt index
+zshup() {
+  echo "==> antidote update"
+  antidote update
+  if (( $+functions[pyup] )); then
+    pyup
+  fi
+  echo "==> apt update"
+  sudo apt update && apt list --upgradable 2>/dev/null
+}
 
 typeset -gA ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets cursor root line)

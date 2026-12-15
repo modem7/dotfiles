@@ -161,15 +161,63 @@ pyup() {
   return $rc
 }
 
+# Docker Compose helpers (stack/service names are optional arguments)
+dcup() { docker compose --project-directory "${DC_PROJECT_DIR}" up -d --remove-orphans "$@"; }
+dcdown() { docker compose --project-directory "${DC_PROJECT_DIR}" down "$@"; }
+dcpull() { docker compose --project-directory "${DC_PROJECT_DIR}" pull "$@"; }
+dclogs() { docker compose --project-directory "${DC_PROJECT_DIR}" logs -f --tail=100 "$@"; }
+
+# Unlock Bitwarden, export the session for this shell and sync
+bwu() {
+  local session
+  session=$(bw unlock --raw) || return 1
+  export BW_SESSION="$session"
+  bw sync -f
+}
+
+# Make a directory (and parents) then cd into it
+mkcd() {
+  [[ -n "$1" ]] || { echo "usage: mkcd <dir>"; return 1; }
+  mkdir -p -- "$1" && cd -- "$1"
+}
+
+# Copy a file or directory to <name>.bak-YYYYMMDD
+bak() {
+  [[ -e "$1" ]] || { echo "usage: bak <file-or-dir>"; return 1; }
+  cp -a -- "$1" "${1%/}.bak-$(date +%Y%m%d)"
+}
+
+# Switch to the default branch, pull, and delete local branches already merged into it
+gsync() {
+  local def branch
+  git rev-parse --git-dir &>/dev/null || { echo "not a git repository"; return 1; }
+  def=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null) || {
+    echo "origin/HEAD is not set (try: git remote set-head origin -a)"
+    return 1
+  }
+  def=${def#origin/}
+  git checkout "$def" && git pull --ff-only --prune || return 1
+  for branch in ${(f)"$(git branch --merged "$def" --format='%(refname:short)')"}; do
+    [[ "$branch" == "$def" ]] || git branch -d "$branch"
+  done
+}
+
+# Update everything in one go: zsh plugins, uv/pipx tools (if pyup is loaded), apt index
+zshup() {
+  echo "==> antidote update"
+  antidote update
+  if (( $+functions[pyup] )); then
+    pyup
+  fi
+  echo "==> apt update"
+  sudo apt update && apt list --upgradable 2>/dev/null
+}
+
 # Aliases
 alias zshconfig="nano ~/.zshrc"
 alias zshupdate="antidote update"
 alias dcprune="docker system prune -af --volumes"
-# alias dcup="docker compose --project-directory ${DC_PROJECT_DIR} up -d --remove-orphans"
-# alias dcdown="docker compose --project-directory ${DC_PROJECT_DIR} down"
-# alias dcpull="docker compose --project-directory ${DC_PROJECT_DIR} pull"
 alias dive="docker run -it --rm -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive"
-# alias bwu='export BW_SESSION="$(bw unlock --raw)" && bw sync -f'
 # alias gpull="(cd /home/modem7/Docker && git pull)"
 
 # Bitwarden shell completion

@@ -15,7 +15,13 @@
     {"id": "pipx", "desc": "pipx tab completion (only if pipx is installed)"},
     {"id": "no-pager", "desc": "GIT_PAGER and GLAB_PAGER set to cat (no pager)"},
     {"id": "pyup", "desc": "pyup function: upgrade uv itself and all uv/pipx tools"},
-    {"id": "pip-break-system", "desc": "PIP_BREAK_SYSTEM_PACKAGES=1 (pip may modify distro-managed Python)"}
+    {"id": "pip-break-system", "desc": "PIP_BREAK_SYSTEM_PACKAGES=1 (pip may modify distro-managed Python)"},
+    {"id": "dc-compose", "desc": "dcup/dcdown/dcpull/dclogs: docker compose in $DC_PROJECT_DIR"},
+    {"id": "bwu", "desc": "bwu: unlock Bitwarden, export BW_SESSION and sync"},
+    {"id": "mkcd", "desc": "mkcd: mkdir -p then cd"},
+    {"id": "bak", "desc": "bak: copy a file to name.bak-YYYYMMDD"},
+    {"id": "gsync", "desc": "gsync: checkout default branch, pull, delete merged local branches"},
+    {"id": "zshup", "desc": "zshup: antidote update, pyup (if enabled) and apt update"}
   ]},
   "highlight": {"title": "Highlight colours", "order": 45, "multi": false, "bundles": [
     {"id": "dim", "desc": "Dim grey autosuggestions and cursor highlight"}
