@@ -30,6 +30,12 @@ Personal zsh configuration for Debian/Ubuntu-based machines. Designed for platfo
 | `install.sh` | curl-able zshgen stub (downloads a pinned release and runs it) |
 | `generator/` | The zshgen generator, catalogue, presets and tests |
 
+## How it loads
+
+![Zsh startup load order: .zshenv, p10k instant prompt, environment, antidote, plugins and Oh My Zsh, shell options, then the p10k theme config](docs/zsh-startup-load-order.svg)
+
+`.zshrc` shows the cached p10k prompt first, then sets the environment and hands plugin loading to antidote. antidote bundles `.zsh_plugins.txt` into `.zsh_plugins.zsh` (only when the list changes) and sources it, which pulls in Oh My Zsh and the plugins. The p10k config is sourced last.
+
 ## Generate your own
 
 `zshgen` asks which plugins, prompt theme, aliases and shell options you want, shows a diff against your existing files, backs them up, then installs. Linux only; needs `python3` (3.9+), `zsh` and `git`.
