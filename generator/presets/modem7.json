@@ -6,5 +6,5 @@
   "plugins": ["docker-completion", "omz-ansible", "omz-command-not-found", "omz-extract", "omz-git", "omz-gitfast", "omz-history", "omz-sudo", "omz-systemd", "omz-ubuntu", "you-should-use", "zsh-utils-completion", "zsh-utils-prompt", "zsh-utils-utility", "zsh-autosuggestions", "zsh-completions", "zsh-syntax-highlighting"],
   "aliases": {"groups": ["zsh", "docker"], "custom": {}},
   "env": {"DC_PROJECT_DIR": "/mnt/docker/HDA"},
-  "options": {"history": "multi-session", "shell": ["autocd", "correct"], "completion": "styled", "extras": ["pipx", "no-pager", "pip-break-system", "pyup", "dc-compose", "bwu", "mkcd", "bak", "gsync", "zshup"], "highlight": "dim", "keys": "terminfo"}
+  "options": {"history": "multi-session", "shell": ["autocd", "correct"], "completion": "styled", "extras": ["pipx", "no-pager", "pip-break-system", "pyup", "dc-compose", "bwu", "mkcd", "bak", "gsync", "zshcheck", "zshup"], "highlight": "dim", "keys": "terminfo"}
 }
