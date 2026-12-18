@@ -13,7 +13,10 @@
 
 _BOOTSTRAP_SENTINEL="$HOME/.zshenv_bootstrapped"
 
-if [[ ! -f "$_BOOTSTRAP_SENTINEL" ]]; then
+# .zshenv is read by EVERY zsh, including `ssh host command`, scripts and
+# forced-command workers. Only bootstrap in a real interactive terminal so
+# non-interactive use stays silent and never blocks on a prompt.
+if [[ -o interactive && -t 0 && -t 1 && ! -f "$_BOOTSTRAP_SENTINEL" ]]; then
   echo "=== Bootstrap: starting zsh setup ==="
 
   # 0. Check prerequisites
