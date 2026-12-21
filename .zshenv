@@ -95,6 +95,7 @@ if [[ -o interactive && -t 0 && -t 1 && ! -f "$_BOOTSTRAP_SENTINEL" ]]; then
   else
     # noka: ZC1047 — sudo -n never prompts; it is only used when it needs no password
     if sudo -n true 2>/dev/null; then
+      # noka: ZC1047 — same non-interactive sudo as the check above
       sudo -n chsh -s "$_zsh_path" "$USER"
     else
       chsh -s "$_zsh_path"
