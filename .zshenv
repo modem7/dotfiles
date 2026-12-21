@@ -82,16 +82,29 @@ if [[ -o interactive && -t 0 && -t 1 && ! -f "$_BOOTSTRAP_SENTINEL" ]]; then
   fi
 
   # 4. Set zsh as default shell
+  # Compare the account's login shell (not $SHELL) by real path, so /bin/zsh
+  # and /usr/bin/zsh count as the same. Accounts made with a locked password
+  # (key-only login, passwordless sudo) cannot answer chsh's password prompt,
+  # so use sudo when it needs no password, and plain chsh only otherwise.
   echo ">>> Setting zsh as default shell..."
-  if [[ "$SHELL" != "$(which zsh)" ]]; then
-    if chsh -s "$(which zsh)"; then
+  _zsh_path="$(command -v zsh)"
+  _login_shell="$(getent passwd "$USER" 2>/dev/null | cut -d: -f7)"
+  : "${_login_shell:=$SHELL}"
+  if [[ "${_login_shell:A}" == "${_zsh_path:A}" ]]; then
+    echo "    zsh is already the default shell."
+  else
+    # noka: ZC1047 — sudo -n never prompts; it is only used when it needs no password
+    if sudo -n true 2>/dev/null; then
+      sudo -n chsh -s "$_zsh_path" "$USER"
+    else
+      chsh -s "$_zsh_path"
+    fi
+    if (( $? == 0 )); then
       echo "    Default shell changed to zsh — takes effect on next login."
     else
       echo "    Could not change shell automatically."
-      echo "    Run manually: chsh -s \$(which zsh)"
+      echo "    Run manually: sudo chsh -s $_zsh_path $USER"
     fi
-  else
-    echo "    zsh is already the default shell."
   fi
 
   # 5. Mark bootstrap as complete
